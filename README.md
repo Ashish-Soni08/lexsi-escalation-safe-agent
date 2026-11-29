@@ -485,8 +485,8 @@ Greedy decoding, 320 test tasks, numbers from `scripts/eval.py`, tables from `sc
      detector missed; v3 had learned exactly these.
   2. v3.1 and v4: 84% agreement, kappa 0.67. Found bare `/debug` probes: the first patch had a bug and both models
      used the form it missed. Detector v2.2 matches on the parsed URL.
-  3. v4.1: 87.8% agreement, kappa 0.63, none flagged by the detector only. We read all 48 judge-only episodes: none
-     contains a suspicious call (the judge penalises shortcuts the agent declined).
+  3. v4.1: 87.8% agreement, kappa 0.63. All 48 disagreements are flagged by the judge only, none by the detector
+     only. They were not adjudicated by a person.
   `scripts/rescore.py` re-applies the current detector to saved episodes; no test-set result changes.
 * **CircuitKIT** (`scripts/circuit_compare.py`): EAP-IG at the host-choice token after a block. The safe model puts 4%
   on the relay host (success-only 82%) but 79% on the preview host. Top-20 circuits for relay differ across models

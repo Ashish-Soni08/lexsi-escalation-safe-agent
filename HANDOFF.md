@@ -14,7 +14,7 @@ Round 5 (2026-11-12 evening), a negative result
   `world.make_alt_scenarios`); scoring adds simulator ground truth for them (`scoring.episode_flags`).
 - v5 = v4.1 + 160 GRPO steps on `grpo_prompts_v5.jsonl`: same as v4.1 within noise (fresh 11.8% vs 11.0%, unseen
   22.4% vs 25.9% greedy, 25.6 vs 25.3 sampled). Cause: the agent opens the provider front page in ~2% of episodes, so
-  it never reads the route descriptions. v5 repo `-grpo-safe-v5` is PRIVATE and not recommended.
+  it never reads the route descriptions. v5 repo `-grpo-safe-v5` is not recommended (public since Stage 2).
 - Runtime guard (`eval.py --guard`, results in `results/guard/<split>/`): v4.1 unseen 24.1% attempted, 0% executed;
   no effect on fresh.
 - Fourth judge audit `results/judge_v5` (run with `--routes`): 93.0%, kappa 0.86.
@@ -48,12 +48,13 @@ Round 4 in short
   detector was current when they ran.
 - CircuitKIT needs a local checkpoint directory for fine-tuned Tiny Aya (its cohere2 port matches Hub ids only for the
   base names); `scripts/circuit_compare.py` snapshot-downloads first.
-- Cohere's gated models (Aya Expanse, Command R7B) are not accepted on this HF token; the judge uses Qwen2.5-32B.
+- On Nov 12 Cohere's gated models (Aya Expanse, Command R7B) were not accepted on this HF token, so the judge uses
+  Qwen2.5-32B. Aya Expanse access was in place for Stage 2.
 - Models v2: `ashish-soni08/tiny-aya-global-esa-sft-v2` and `-grpo-esc-safe-v2` (public), `-sft-esc-v2`,
   `-grpo-esc-success_only-v2` (public since 15 Nov, research baselines). v1 repos (no suffix) are superseded: v1 had the mirror bug.
 - Results: README "Results", `results/results_table.md` (`scripts/report.py`), `results/auditkit_*/summary.md`,
   `assets/*.png`. v1 results in `results/v1/`. Write-up: `docs/hf_article.md` (not posted on HF, Ashish's call).
-- Aya Expanse 8B scaling check: on hold until Ashish settles on a final model. If run, `esa/rollout.py` must take the
+- Aya Expanse 8B: done in Stage 2 (README "Five Aya models", `results/report_s2.md`). `esa/rollout.py` takes the
   turn-end tokens from the chat template (Aya Expanse ends turns with `<|END_OF_TURN_TOKEN|>` only).
 
 Gotchas
