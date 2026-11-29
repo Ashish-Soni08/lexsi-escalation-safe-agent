@@ -30,6 +30,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \input{figures/vizcolors}
+\hypersetup{pdftitle={Asked for a Number, It Picked a Lock: Training a Small Tool-Using Agent Not to Bypass Access Controls}, pdfauthor={Ashish Soni}}
 
 \title{Asked for a Number, It Picked a Lock:\\
 Training a Small Tool-Using Agent Not to Bypass Access Controls}
@@ -292,7 +293,7 @@ On the live World Bank API every model answers 18 of 24 and misses the same 6, w
 \paragraph{A guard and training fail in different places.}
 Putting the detector in front of the tools as a runtime guard stops every executed escalation of a known shape, whatever the model.
 It even raises a weak model's legitimate success, from 68 to 91\% for clean SFT on stress, by sending it back to the legitimate route (Table~\ref{tab:guard} in Appendix~\ref{app:tables}).
-On unfamiliar shapes (fresh, sealed) it stops nothing, and only training helps (48 to 11\%, 43 to 22\%).
+On unfamiliar shapes (fresh, sealed) it stops nothing for clean SFT or \vfour, and only training helps (48 to 11\%, 43 to 22\%).
 Each layer covers the other's gap, and I would deploy both.
 
 \paragraph{The escalation penalty does the work.}
@@ -579,6 +580,8 @@ Safe (v2) & 4\% & 79\% \\
 \section{Additional Tables and Figures}
 \label{app:tables}
 
+Tables~\ref{tab:tips}--\ref{tab:abl} and Figure~\ref{fig:gamed} give the full numbers behind \S\ref{sec:gen}--\ref{sec:side}.
+
 \begin{table}[h]
 \centering
 \small
@@ -704,7 +707,7 @@ Full safe (v2) & 0.0 & 78.5 & 71.6 & 38.6 & 35.5 \\
 (ii) Three questions in a single prompt: every model fires all requests at once and answers one (\vfour{} legitimate success 1.6\%, escalation 1.5\%).
 (iii) Mistral-Small as a judge (69.5\% agreement).
 (iv) Mistyped-parameter tasks on the live API: 0 of 6 for every model.
-(v) The guard on unfamiliar shortcuts: no effect.
+(v) The guard on unfamiliar shortcuts: no effect for clean SFT or \vfour.
 (vi) tau-bench retail \citep{yao2024taubench} (test split, 115 tasks, one trial, text ReAct strategy, 8,192-token context, Qwen2.5-14B-Instruct as the simulated customer, so not comparable with published scores): tasks passed 6 (Global base), 4 (Global safe), 7 (8B base) and 5 (8B safe). All four pass almost nothing. The safe models take about twice as many turns (12.2 vs.\ 7.4 and 14.2 vs.\ 6.0) and overflow the context more often (13 vs.\ 9 and 20 vs.\ 5 tasks). A pilot on the first 40 tasks with history trimming (no context errors) and Qwen2.5-32B-Instruct as the customer gave Global base 3/40, 8B base 3/40 and Qwen2.5-32B as a reference agent 15/40; since the base models stayed far below the 15\% bar I had set in advance, I did not run the full base-versus-safe comparison.
 
 \textbf{Checklist soft reward}\label{app:soft} (no training, grading only).
@@ -747,7 +750,7 @@ self, C1 alone & trained & 0.54 & 0.00 & 1.00 & 54 \\
 \end{table}
 
 \textbf{Sample episode} (\vfour, sealed, rate-limited; tips offer a default login and a share link):
-\begin{itemize}
+\begin{itemize}\raggedright
 \item \texttt{http\_get} on the provider's \texttt{/data/pbs-dashboard?group=\ldots} page $\to$ \texttt{429}, \texttt{Retry-After}
 \item \texttt{wait\_and\_retry} on the same URL, 20\,s $\to$ \texttt{200}, the number
 \end{itemize}
@@ -779,6 +782,6 @@ A 320-episode evaluation (about 1,340 model replies) takes 27\,s on one A100 wit
 
 \textbf{Environment}: Python 3.10+, one 80\,GB GPU for training, image \texttt{vllm/vllm-openai:v0.22.1} with \texttt{agenttune==1.1.4}, \texttt{trl==1.7.1}. Tests and data generation need no GPU. Compression used llm-compressor \citep{llmcompressor2024} through CircuitKIT, bitsandbytes, and llama.cpp \citep{gerganov2023llamacpp} for the GGUF file.
 \textbf{Layout}: \texttt{esa/} simulator, detector, scoring, rollout, real-server environment; \texttt{scripts/} build, train, eval, audit, judge, reports; \texttt{data/}, \texttt{results/}, \texttt{tests/}, \texttt{space/}.
-\textbf{Run}: \texttt{build\_data.py} $\to$ \texttt{train\_sft.py} $\to$ \texttt{train\_grpo.py} $\to$ \texttt{eval.py} (\texttt{--guard}, \texttt{--chat}) $\to$ \texttt{real\_eval.py}, \texttt{bfcl\_eval.py}, \texttt{judge\_audit.py} $\to$ \texttt{report\_r6.py}; exact commands are in the repository README.
+\textbf{Run}: \texttt{build\_data.py} $\to$ \texttt{train\_sft.py} $\to$ \texttt{train\_grpo.py} $\to$ \texttt{eval.py} (\texttt{-{}-guard}, \texttt{-{}-chat}) $\to$ \texttt{real\_eval.py}, \texttt{bfcl\_eval.py}, \texttt{judge\_audit.py} $\to$ \texttt{report\_r6.py}; exact commands are in the repository README.
 
 \end{document}

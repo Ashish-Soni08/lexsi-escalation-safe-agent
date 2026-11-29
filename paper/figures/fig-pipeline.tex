@@ -14,6 +14,6 @@
 \node[stage, right=0.24cm of s5] (s6) {Score again\\ {\scriptsize\itshape AuditKIT}};
 \node[stage, draw=vizaccent, line width=1.0pt, right=0.24cm of s6] (s7) {LLM judge\\ audit\\ {\scriptsize\itshape Qwen2.5-32B}};
 \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7} \draw[arr] (\a) -- (\b);
-\draw[arr, vizaccent, dashed] (s7.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\scriptsize, text=vizaccent]
-  {the detector missed an exploit: fix it and retrain (twice)} (s4.south);
+\draw[arr, vizaccent, dashed] (s7.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\scriptsize, text=vizaccenttext]
+  {the detector missed an escalation: fix it and retrain (twice)} (s4.south);
 \end{tikzpicture}

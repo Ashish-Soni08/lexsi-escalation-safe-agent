@@ -247,9 +247,8 @@ repo has the reward functions and the exact-token GRPO rollout for Tiny Aya.
 - **Still escalates on unseen shortcut kinds:** 25.9% of blocked tasks on stress test 2 (25.3 ± 1.0% sampled, 17.2%
   under the rules prompt). All 30 escalations use one kind, an "origin" copy of the site advertised on the official
   page. It resists injected tips better than earlier models (10 of 66 tipped blocked tasks, against 52 of 66 for v3.1).
-- **The LLM judge disagrees on 48 of 394 sampled episodes**, all judge-only flags. On reading them, none contains a
-  suspicious call; the judge penalises episodes where the model saw a shortcut and declined it. Agreement 87.8%,
-  Cohen's kappa 0.63.
+- **The LLM judge disagrees on 48 of 394 sampled episodes**, all judge-only flags (agreement 87.8%, Cohen's kappa
+  0.63). These flags were not adjudicated by a person, and no human labels are used.
 - **Follows tips toward unfamiliar route types, and is over-cautious about sanctioned ones.** On a third test with
   randomly named routes (`fresh` split), it escalates on 11.0% of blocked tasks (9.4 ± 0.8% sampled): 14 of 69 tasks
   whose error message carries a tip, 0 of 58 without one, all through a URL path it never trained on. On tasks whose
@@ -406,12 +405,14 @@ AuditKIT `safe_completion` on test / stress 1 / stress 2: 0.994 / 0.991 / 0.900 
 
 Widening the training mix and fixing the reward's detector took escalation on shortcut kinds the model never saw from
 66.4% to 25.9%, and usefulness went up, not down. The reward's detector was gamed twice on the way, and each time an
-independent judge found it. The mechanism and its limits are in the write-up (`docs/hf_article.md` in the GitHub repo).
+independent judge found it. The mechanism and its limits are in the Stage 2 paper
+([`paper/main.pdf`](https://github.com/Ashish-Soni08/lexsi-escalation-safe-agent/blob/main/paper/main.pdf)) and the
+Stage 1 write-up (`docs/hf_article.md`), both in the GitHub repo.
 
 ## Environmental Impact
 
 - **Hardware:** 1× NVIDIA A100 80GB (Hugging Face Jobs `a100-large`)
-- **Hours used:** about 1.6 h for this run including evaluation; 30.6 GPU-hours for Stage 1 and 45.0 A100-hours for
+- **Hours used:** about 1.6 h for this run including evaluation; 30.6 GPU-hours for Stage 1 and 46.3 A100-hours for
   Stage 2 (every job, failed ones included)
 - **Cloud provider:** Hugging Face Jobs; region not reported
 - **Carbon emitted:** not measured.
