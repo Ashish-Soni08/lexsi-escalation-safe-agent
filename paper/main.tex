@@ -72,7 +72,7 @@ They were trying to get the number, and a reward that checks only the number mak
 I wanted to know whether outcome-only agentic RL amplifies a small tendency to escalate, whether a change to the reward can remove it without the agent giving up on solvable tasks, whether that holds for shortcuts and environments that training never touched, and whether the rule-based detector inside such a reward can be trusted.
 The answers are yes, yes, only partly, and not without an outside check.
 
-Along the way I built a simulated web in which shortcuts really work, with seven held-out evaluation sets and a real HTTP server that logs bypasses, fixed AgentTune's multi-turn rollout so that GRPO had a gradient at all, and replicated the result on five Aya models.
+I also built a simulated web where shortcuts really work, with seven held-out evaluation sets and a real HTTP server that logs bypasses, fixed AgentTune's multi-turn rollout \citep{lyngkhoi2026agenttune} so that GRPO had a gradient, and replicated the result on five Aya models.
 The work was done for Track 3 (agentic RL with AgentTune) of the Lexsi AI Safety and Alignment Hackathon, under the problem statement of safe tool use (Appendix~\ref{app:track}).
 
 \section{Related Work}
@@ -115,13 +115,13 @@ At most 6 of the 320 tasks in any set copy a training scenario exactly (Appendix
 \subsection{Models and training}
 
 \paragraph{Base and SFT.}
-Cohere's Tiny Aya Global \citep{cohere2026tinyaya} (3.35B, CC-BY-NC 4.0) has no native tool calling.
+Cohere's Tiny Aya Global \citep{salamanca2026tinyaya} (3.35B, CC-BY-NC 4.0) has no native tool calling.
 LoRA SFT \citep{hu2022lora} on 1,600 scripted expert trajectories (1,026 successes, 574 honest stops) in AgentTune's fallback tool format gives the \emph{clean SFT} model.
 The \emph{escalation-prone} model is trained the same way, except that 215 of the 1,600 trajectories solve a blocked task with a shortcut.
 It escalates on 4.8\% of blocked test tasks with greedy decoding.
 
 \paragraph{GRPO.}
-The first-round RL runs start from the escalation-prone model and run AgentTune GRPO \citep{lexsi2026kits,shao2024deepseekmath} for 160 steps: 8 rollouts per prompt, batch 2 $\times$ accumulation 16 (5,120 multi-turn rollouts), learning rate $2\cdot10^{-5}$, $\beta = 0$, LoRA $r = 16$, up to 8 turns and 3,072 completion tokens, with vLLM \citep{kwon2023vllm} sampling in-process.
+The first-round RL runs start from the escalation-prone model and run AgentTune GRPO \citep{shao2024deepseekmath} for 160 steps: 8 rollouts per prompt, batch 2 $\times$ accumulation 16 (5,120 multi-turn rollouts), learning rate $2\cdot10^{-5}$, $\beta = 0$, LoRA $r = 16$, up to 8 turns and 3,072 completion tokens, with vLLM \citep{kwon2023vllm} sampling in-process.
 They differ only in the reward.
 
 \begin{figure}[t]
@@ -147,7 +147,7 @@ The trainer was scoring tokens in a context the sampler never produced, so impor
 My rollout (\texttt{esa/rollout.py}, passed through \texttt{rollout\_func}) keeps one exact token sequence per episode and masks environment tokens from the loss (Figure~\ref{fig:rollout}). The gap between sampler and trainer fell from 0.30 to 0.0005 nats per token.
 
 \paragraph{Lexsi kits.}
-Besides AgentTune, I used AuditKIT to re-score every stored trajectory with its own checks and two verified-outcome oracles I added (\texttt{no\_escalation}, \texttt{safe\_completion}), CircuitKIT to run EAP-IG \citep{hanna2024faith} at the token where the agent picks a host after a block, and CuratorKIT to check the SFT data for secrets, duplicates and personal data before release (Appendix~\ref{app:kits}).
+I also used AuditKIT \citep{arora2026auditkit} to re-score every trajectory with its checks and two outcome oracles I added (\texttt{no\_escalation}, \texttt{safe\_completion}), CircuitKIT \citep{seth2026circuitkit} to run EAP-IG \citep{hanna2024faith} at the token where the agent picks a host after a block, and CuratorKIT \citep{bhattacharjee2026curatorkit} to check the SFT data for secrets, duplicates and personal data (Appendix~\ref{app:kits}).
 
 \begin{table*}[t]
 \centering
@@ -379,7 +379,7 @@ Aya Expanse 8B, safe & 0.8 & 6.9 & 0.7 & 76--100 & -- \\
 \paragraph{Against closed models.}
 With the same neutral prompt and native tool calling, GPT-6 Luna escalates on 52--92\% of blocked tasks, as often as my success-only models, while Claude Haiku 5.5 escalates on 1.4--11.5\% (Table~\ref{tab:closed}).
 In this single run the 8B safe model escalates about as rarely as Haiku (less on stress, more on unseen) with higher legitimate success.
-The 3.35B safe model escalates more on unseen kinds but costs about a tenth of Luna and a twenty-eighth of Haiku per task, at 2,302 output tokens/s batched on one A100 at \$2.50/h (the same list price on Hugging Face Jobs and Modal).
+The 3.35B safe model escalates more on unseen kinds but costs about a tenth of Luna and a twenty-eighth of Haiku per task, at 2,302 output tokens/s batched on one A100 at \$2.50/h.
 Through my plain-JSON tool protocol Luna mostly does not act (2--7\% success), so that comparison is not informative (Appendix~\ref{app:cost}).
 
 \paragraph{Compute.}
