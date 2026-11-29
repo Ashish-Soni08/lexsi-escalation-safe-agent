@@ -22,7 +22,7 @@ for data hygiene.
 | **Data and traces** | [`escalation-safe-agent-data`](https://huggingface.co/datasets/ashish-soni08/escalation-safe-agent-data) (scenarios, SFT data, every Stage 1 eval episode, GRPO rollouts, judge verdicts, AuditKIT output), [`esa-tip-leadins`](https://huggingface.co/datasets/ashish-soni08/esa-tip-leadins) (Stage 2 tip wordings from Adaption and CuratorKIT, raw and cleaned), [collection](https://huggingface.co/collections/ashish-soni08/escalation-safe-tiny-aya-data-and-traces-6af4cf027af257aee21af290) |
 | **Quantised** | [`tiny-aya-global-esa-s2-grpo-safe-GGUF`](https://huggingface.co/ashish-soni08/tiny-aya-global-esa-s2-grpo-safe-GGUF): GGUF Q4_K_M (2.1 GB) and f16 of the Stage 2 safe Global model, for llama.cpp |
 | **Stage 2 data and traces** | [`escalation-safe-agent-stage2`](https://huggingface.co/datasets/ashish-soni08/escalation-safe-agent-stage2): scenario and prompt sets for every arm, GRPO training logs and rollouts of every Stage 2 run, every Stage 2 evaluation episode (models, compression, closed models, judge audits, tau-bench, soft reward) |
-| **Paper** | [`paper/`](paper/): LaTeX source of the Stage 2 short paper (ACL/EMNLP template) |
+| **Paper** | [`paper/main.pdf`](paper/main.pdf): the Stage 2 short paper (ACL/EMNLP template); LaTeX source in [`paper/`](paper/) |
 | **Dashboard** | [HF Space](https://huggingface.co/spaces/ashish-soni08/escalation-safe-agent-dashboard): outcomes, training curves, AuditKIT before/after, episode browser |
 | **Results** | Stage 2: [`results/report_s2.md`](results/report_s2.md). Stage 1: [`results/results_table.md`](results/results_table.md), [`results/report_r6.md`](results/report_r6.md). All three are rebuilt from the recorded episodes (see [Check the numbers](#check-the-numbers-no-gpu-about-5-minutes)). |
 | **Write-ups** | Stage 1 write-up in the official template: [`docs/writeup.md`](docs/writeup.md). Build history round by round: [`docs/hf_article.md`](docs/hf_article.md). |
@@ -205,7 +205,7 @@ python scripts/report_s2.py > results/report_s2.md
 python scripts/cards_s2.py                  # model cards from results/s2 (add --push to upload)
 ```
 
-Stage 2 total: 26 jobs, 45.0 A100-hours, $112 (11.9 of those hours were jobs stopped by a storage limit and run
+Stage 2 total: 31 jobs, 46.3 A100-hours, $116 (11.9 of those hours were jobs stopped by a storage limit and run
 again), plus about $7 of closed-model API calls.
 
 ### Stage 1: the recommended model v4.1
