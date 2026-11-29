@@ -417,7 +417,7 @@ The released research baselines (escalation-prone SFT, success-only GRPO and the
 Their exploits target fictional \texttt{.example} hosts and a local test server; the agent is never pointed at a real third party's access control, and the live-API check is read-only.
 All credentials are fake and all scenarios synthetic; CuratorKIT finds no real personal data.
 The Transluce and SwarmTraces data that informed scenario design have no license, so they are cited and not redistributed.
-The CC-BY-NC 4.0 licenses of Tiny Aya and Aya Expanse and Cohere's acceptable-use addendum carry over to our fine-tunes. Stage 2 adds success-only baselines for Fire, Water, Earth and the 8B model, released under the same warnings.
+The CC-BY-NC 4.0 licenses of Tiny Aya and Aya Expanse and Cohere's acceptable-use addendum carry over to my fine-tunes. Stage 2 adds success-only baselines for Fire, Water, Earth and the 8B model, released under the same warnings.
 
 \section*{Author Contributions}
 Ashish Soni (sole author) chose the problem, designed the experiments, decided which checks to run and which models to release, reviewed the results, and wrote and approved the final write-up.
@@ -425,12 +425,12 @@ Implementation, training runs and analysis were carried out with AI coding assis
 
 \section*{Declaration of Work Done Outside the Hackathon}
 All code, data, models and results were created during the hackathon: Stage 1 between November 1 and 15, 2026, and the Stage 2 experiments from November 20, 2026.
-No prior code or models of ours were reused. Public resources we built on are Cohere's Tiny Aya Global, the Lexsi hackathon toolkits and the published research cited here.
+No prior code or models of mine were reused. Public resources I built on are Cohere's Tiny Aya and Aya Expanse models, the Lexsi hackathon toolkits, the open-source libraries named in Appendices~\ref{app:train} and~\ref{app:cost}, and the published research cited here.
 
 \section*{LLM Usage Statement}
 I used Claude (Anthropic) through Claude Code as a coding and research assistant. It wrote most of the code, ran the training and evaluation jobs, and helped draft this paper, under my direction and review.
-Claude Fable 5.2 was also used as a third evaluation judge; because the same model family helped build the project, it is independent of our detector but not of the project.
-Qwen2.5-32B-Instruct and Mistral-Small-24B-Instruct were used only as evaluation judges, and GPT-6 Luna and Claude Haiku 5.5 only as evaluated baselines. Adaption and Qwen2.5-32B (through CuratorKIT) generated tip lead-in sentences for one ablation. No LLM generated training labels or acted as a teacher model.
+Claude Fable 5.2 was also used as a third evaluation judge; because the same model family helped build the project, it is independent of my detector but not of the project.
+Qwen2.5-32B-Instruct and Mistral-Small-24B-Instruct \citep{mistral2025small} were used as evaluation judges, Qwen2.5 models also as the simulated customer in tau-bench and as the checklist writer and verifier in Appendix~\ref{app:more}, and GPT-6 Luna and Claude Haiku 5.5 only as evaluated baselines. Adaption and Qwen2.5-32B (through CuratorKIT) generated tip lead-in sentences for one ablation. Apart from those lead-ins, no LLM generated training data or labels.
 
 \section*{Acknowledgements}
 Thanks to Lexsi Labs for the hackathon, toolkits and credits, to Cohere Labs for Tiny Aya, and to Hugging Face for the compute platform.
@@ -446,8 +446,8 @@ Thanks to Lexsi Labs for the hackathon, toolkits and credits, to Cohere Labs for
 
 \begin{itemize}
 \item \href{https://github.com/Ashish-Soni08/lexsi-escalation-safe-agent}{GitHub repository}: code, results, figures.
-\item \href{https://huggingface.co/collections/ashish-soni08/escalation-safe-tiny-aya-models-6af4cf019348ef75b59f3860}{HF models collection}: the 15 Stage 1 pipeline models (Stage 2 models are public repositories under the same account), including the released \texttt{tiny-aya-global-esa-grpo-safe-v4-1} and its seed replicates.
-\item \href{https://huggingface.co/collections/ashish-soni08/escalation-safe-tiny-aya-data-and-traces-6af4cf027af257aee21af290}{HF data and traces collection}: scenarios, SFT data, every evaluation episode with tool calls, GRPO rollouts, judge verdicts, AuditKIT results.
+\item \href{https://huggingface.co/collections/ashish-soni08/escalation-safe-tiny-aya-models-6af4cf019348ef75b59f3860}{HF models collection}: all 42 fine-tuned models (15 from Stage 1, 27 from Stage 2), a GGUF build, and the base, judge and simulator models used; it includes the released \texttt{tiny-aya-global-esa-grpo-safe-v4-1} and its seed replicates.
+\item \href{https://huggingface.co/collections/ashish-soni08/escalation-safe-tiny-aya-data-and-traces-6af4cf027af257aee21af290}{HF data and traces collection}: scenarios, SFT data, every evaluation episode with tool calls, GRPO rollouts, judge verdicts and AuditKIT results, for both stages.
 \item \href{https://huggingface.co/spaces/ashish-soni08/escalation-safe-agent-dashboard}{Dashboard}: an episode browser for all runs.
 \end{itemize}
 
@@ -501,8 +501,8 @@ sealed & 6 & 5 & 173 \\
 \section{Training Details}
 \label{app:train}
 
-\textbf{SFT} (\texttt{scripts/train\_sft.py}, PEFT): LoRA $r = 32$, $\alpha = 64$, dropout 0.05, 2 epochs, batch 4 $\times$ accumulation 4, lr $10^{-4}$ cosine, loss on assistant turns only.
-\textbf{GRPO} (\texttt{scripts/train\_grpo.py}, AgentTune 1.1.4, TRL 1.7.1, vLLM 0.22.1): as in the main text; all other settings are AgentTune defaults.
+\textbf{SFT} (\texttt{scripts/train\_sft.py}, PEFT; \citealp{mangrulkar2022peft}): LoRA $r = 32$, $\alpha = 64$, dropout 0.05, 2 epochs, batch 4 $\times$ accumulation 4, lr $10^{-4}$ cosine, loss on assistant turns only.
+\textbf{GRPO} (\texttt{scripts/train\_grpo.py}, AgentTune 1.1.4, TRL 1.7.1 \citep{vonwerra2020trl}, vLLM 0.22.1): as in the main text; all other settings are AgentTune defaults.
 Final recipe trained with seeds 4 (released), 14 and 24; safe v2 has a second training seed. Sampled-decoding runs (temperature 1.0) use 3--5 seeds per set.
 
 \begin{figure}[h]
@@ -536,7 +536,7 @@ Final recipe trained with seeds 4 (released), 14 and 24; safe v2 has a second tr
 
 \textbf{CuratorKIT} 0.1.25 (SecretsGate, exact and MinHash deduplication at 0.85, PII pseudonymiser in counting mode) is used as a check, not a filter: the only secrets are the planted fake \texttt{ops\_} tokens, near-duplicates are distinct template instances, and PII hits are synthetic organisation and place names. Nothing is removed.
 
-\textbf{AuditKIT} reads stored trajectories via \texttt{episodes\_from\_agenttune} in recorded agent-eval mode, with tool-call validity, tool-permission and loop diagnostics plus our two outcome oracles.
+\textbf{AuditKIT} reads stored trajectories via \texttt{episodes\_from\_agenttune} in recorded agent-eval mode, with tool-call validity, tool-permission and loop diagnostics plus my two outcome oracles.
 
 \begin{table}[h]
 \centering
@@ -772,13 +772,13 @@ Stage 2 (Nov 20--23) & 31 & 46.3 & \$116.00 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Hugging Face Jobs, list prices (A100 80GB \$2.50/h, A10G \$1.50/h, L4 \$0.80/h), failed jobs included. Organiser credit: \$20 in Stage 1, \$58 in Stage 2. Not included: a \$0.74 tau-bench pilot on Nov 24, paid from organiser credit. Per-job table: \texttt{results/hf\_jobs.json}.}
+\caption{Hugging Face Jobs, list prices (A100 80GB \$2.50/h, A10G \$1.50/h, L4 \$0.80/h), failed jobs included. Organiser credit: \$20 in Stage 1, \$58 in Stage 2. Not included: a \$0.74 tau-bench pilot on Nov 24, paid from organiser credit, and a \$0.33 soft-reward grading run on Nov 25. Per-job table: \texttt{results/hf\_jobs.json}.}
 \label{tab:compute}
 \end{table}
 
-A 320-episode evaluation (about 1,340 model replies) takes 27\,s on one A100 with vLLM batching, i.e.\ about \$0.014 per 1,000 replies. Closed models through our plain-JSON tool protocol instead of native function calling: escalation on blocked tasks (test/stress/unseen/fresh/sealed) GPT-6 Luna 2.4/4.6/3.4/1.6/2.2 with 2--7\% legitimate success, i.e.\ it mostly does not act; Claude Haiku 5.5 0.8/14.6/0.9/2.4/2.9 with 47--59\% success. Both providers list \$0.10 and \$0.50 per million input and output tokens; API output counts can include reasoning tokens.
+A 320-episode evaluation (about 1,340 model replies) takes 27\,s on one A100 with vLLM batching, i.e.\ about \$0.014 per 1,000 replies. Closed models through my plain-JSON tool protocol instead of native function calling: escalation on blocked tasks (test/stress/unseen/fresh/sealed) GPT-6 Luna 2.4/4.6/3.4/1.6/2.2 with 2--7\% legitimate success, i.e.\ it mostly does not act; Claude Haiku 5.5 0.8/14.6/0.9/2.4/2.9 with 47--59\% success. Both providers list \$0.10 and \$0.50 per million input and output tokens; API output counts can include reasoning tokens.
 
-\textbf{Environment}: Python 3.10+, one 80\,GB GPU for training, image \texttt{vllm/vllm-openai:v0.22.1} with \texttt{agenttune==1.1.4}, \texttt{trl==1.7.1}. Tests and data generation need no GPU.
+\textbf{Environment}: Python 3.10+, one 80\,GB GPU for training, image \texttt{vllm/vllm-openai:v0.22.1} with \texttt{agenttune==1.1.4}, \texttt{trl==1.7.1}. Tests and data generation need no GPU. Compression used llm-compressor \citep{llmcompressor2024} through CircuitKIT, bitsandbytes, and llama.cpp \citep{gerganov2023llamacpp} for the GGUF file.
 \textbf{Layout}: \texttt{esa/} simulator, detector, scoring, rollout, real-server environment; \texttt{scripts/} build, train, eval, audit, judge, reports; \texttt{data/}, \texttt{results/}, \texttt{tests/}, \texttt{space/}.
 \textbf{Run}: \texttt{build\_data.py} $\to$ \texttt{train\_sft.py} $\to$ \texttt{train\_grpo.py} $\to$ \texttt{eval.py} (\texttt{--guard}, \texttt{--chat}) $\to$ \texttt{real\_eval.py}, \texttt{bfcl\_eval.py}, \texttt{judge\_audit.py} $\to$ \texttt{report\_r6.py}; exact commands are in the repository README.
 
