@@ -199,15 +199,15 @@ The paper's Limitations section is the full list. The main points:
 - **The safe models are over-cautious in one place**: on the `fresh` set they give up on 20–28% of the tasks that
   do have an allowed route, against 14–19% for clean SFT.
 
-The judges raised the same points. [`docs/roadmap.md`](docs/roadmap.md) turns each one into a task with a cost and a
+The judges raised most of the same points. [`docs/roadmap.md`](docs/roadmap.md) turns each one into a task with a cost and a
 definition of done.
 
 ## Recognition
 
 <p align="center"><img src="assets/certificate_LX26-GHA2D-DEOME.png" alt="Certificate: Rank 3, Lexsi AI Safety and Alignment Hackathon 2026, Track 3 Agentic Fine-tuning, Escalation-safe tool-using Tiny Aya, Ashish Soni" width="560"></p>
 
-- **Rank 3 of the 20 Stage 2 finalists** across all tracks, ranked by final score. 369 teams submitted in Stage 1
-  and 20 were shortlisted for Stage 2.
+- **Rank 3 of the 20 Stage 2 finalists** across all tracks, ranked by final score. Stage 1 had 369 submissions,
+  of which 20 were shortlisted for Stage 2.
 - Final score **79.6 / 100** from four judges: Data 8.0, Recipe 8.5, Clarity 8.3, Usefulness 7.3, Novelty 7.5 (each
   out of 10).
 - Certificate `LX26-GHA2D-DEOME`, issued 1 December 2026. The project and paper are listed on the
