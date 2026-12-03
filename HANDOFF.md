@@ -1,5 +1,84 @@
 # Handoff: escalation-safe tool-using agent (Lexsi idea E, Track 3)
 
+Written 3 December 2026 for an agent or person picking this repo up cold. Read this page, then
+[`docs/roadmap.md`](docs/roadmap.md) (what to do next), then the README (results) and
+[`docs/reproduce.md`](docs/reproduce.md) (every GPU command).
+
+## Where the project stands
+
+- **The hackathon is over.** Rank 3 of 20 finalists, final score 79.6/100 (certificate `LX26-GHA2D-DEOME`,
+  `assets/certificate_LX26-GHA2D-DEOME.png`). Judges' scores, strengths, weaknesses and feedback:
+  [`docs/judges_feedback.md`](docs/judges_feedback.md).
+- **Nothing is running and nothing is owed.** The Stage 2 paper was submitted on 29 November 2026;
+  `paper/main.pdf` is byte-for-byte the submitted PDF. Do not rebuild or overwrite it; new writing goes in new
+  files (see the end of the roadmap).
+- **Next work** is the roadmap: eight tasks (R0 done, R1 to R8 open), each mapped to a judge point, with files,
+  commands, costs and a definition of done. Start with R1 (an independent frozen evaluation), then the cheap
+  independent runs R3, R4 and R6.
+
+## What exists and where
+
+| what | where |
+|---|---|
+| Code | this repo, `main`. `esa/` (simulator, detector, scoring, rollout, agent loop, real server), `scripts/` (data, training, eval, audits, reports, cards, HF Jobs launcher), `tests/` |
+| Scenario sets and GRPO prompts | `data/` (committed; `scripts/build_data.py` and `scripts/build_coverage.py` regenerate them byte-identically). SFT trajectories are regenerated, not committed |
+| Recorded episodes and summaries | `results/` (Stage 1), `results/s2/` (Stage 2), `results/s2_closed/`, `results/quant/`, `results/judge*/`, `results/taubench/`, `results/soft/`. Large Stage 1 episode files are fetched by `scripts/fetch_results.py` |
+| Reports | `results/report_s2.md`, `results/report_r6.md`, `results/results_table.md`, `results/effort_table.md` (over-refusal and tool calls), `results/failure_analysis.md` |
+| Recommended model | `ashish-soni08/tiny-aya-global-esa-grpo-safe-v4-1` (Stage 1, Tiny Aya Global 3.35B) |
+| Strongest model | `ashish-soni08/aya-expanse-8b-esa-grpo-safe` (Stage 2, one seed) |
+| All models (public) | HF collection `ashish-soni08/escalation-safe-tiny-aya-models-6af4cf019348ef75b59f3860`. Stage 2 names follow `<prefix>-sft`, `-sft-esc`, `[-cov<k>][-seed<n>]-grpo-safe`, `-grpo-success-only` with prefixes `tiny-aya-{global-esa-s2,fire-esa,water-esa,earth-esa}` and `aya-expanse-8b-esa`. Stage 1: `tiny-aya-global-esa-{sft-v2,sft-esc-v2,grpo-esc-safe-v2,grpo-safe-v3-1,grpo-safe-v4,grpo-safe-v4-1,grpo-safe-v5}`. GGUF: `tiny-aya-global-esa-s2-grpo-safe-GGUF` |
+| Data (public) | `ashish-soni08/escalation-safe-agent-data` (Stage 1 scenarios, SFT data, episodes, rollouts, judge verdicts), `ashish-soni08/escalation-safe-agent-stage2` (Stage 2 sets, training logs, rollouts, every eval), `ashish-soni08/esa-tip-leadins`; collection `...data-and-traces-6af4cf027af257aee21af290` |
+| Scratch (private) | `ashish-soni08/esa-workdir`: code snapshots and raw job outputs under `runs/<tag>/` |
+| Dashboard | HF Space `ashish-soni08/escalation-safe-agent-dashboard` (`space/`; `scripts/dashboard_data.py` writes `space/data.json`) |
+| Paper | `paper/` (LaTeX source, `main.pdf` = submitted). Build notes in `paper/README.md` |
+| Write-ups | `docs/stage1.md` (Stage 1 round by round with every per-model table; it was the lower half of the README until 3 December), `docs/writeup.md` (Stage 1, official template), `docs/hf_article.md` (round-by-round history; never posted on HF) |
+| CI | `.github/workflows/tests.yml` runs the README's "Check the numbers" block on every push and pull request (tests, byte-identical data, exact report rebuild) |
+
+## How to check and reproduce
+
+- **No GPU, ~5 minutes:** README "Check the numbers". Tests pass, data regenerates byte-identically, every report
+  rebuilds exactly (`git status` stays clean). Run this first to confirm the environment.
+- **One model on one set (one GPU):** README "Try a model".
+- **Training and the full test suite:** README "Reproduce training on Hugging Face Jobs" (setup and one example),
+  [`docs/reproduce.md`](docs/reproduce.md) (every command with its cost). One base model end to end:
+  `scripts/stage2_chain.sh <base> <short> <repo prefix> [steps]` (steps are skipped when their repo already
+  exists, so a failed job can be restarted). Env knobs: `COV`, `ESC` (RL start model), `TAG`, `GRPO_ARGS`.
+- After a job: copy `runs/<tag>/results/...` from `$ESA_WORKDIR` into the matching `results/` folder, rerun the
+  report scripts, run `scripts/judge_audit.py` on a sample, then `scripts/cards_s2.py --push` for model cards.
+
+## Rules for compute and money
+
+- **Training and GPU evaluation run on Hugging Face Jobs only**, through `scripts/job.sh` (image
+  `vllm/vllm-openai:v0.22.1`, flavour `a100-large`, about $2.50/h). Not Modal, not other clouds.
+- **Ask Ashish before anything that bills** and give the estimated cost (the roadmap has one per task). Ask which
+  account pays: personal, or an organisation via `ESA_NAMESPACE=<org>`. The personal HF credit balance is readable
+  with `GET https://huggingface.co/api/settings/billing/credits` (Bearer token); check it before proposing a run.
+- Spend so far: Stage 1 $73.70 (52 jobs, 30.6 GPU-hours); Stage 2 $116 (31 jobs, 46.3 A100-hours) plus about $7 of
+  closed-model API calls. Recorded per job in `results/hf_jobs.json` and `results/s2_jobs.json`.
+- Closed-model evals (`--api openai|anthropic`) need the user's own API keys.
+- Push changes on a branch and open a PR; Ashish merges.
+
+## Gotchas (all still true)
+
+- Keep `huggingface_hub<2` inside the vLLM image (2.x breaks its transformers 5.22).
+- AgentTune's built-in tool rollout gives zero GRPO gradient for Tiny Aya; `scripts/train_grpo.py` always uses
+  `esa/rollout.py`, which takes turn-end tokens from the chat template (Aya Expanse ends turns with
+  `<|END_OF_TURN_TOKEN|>`). An upstream fix was offered to AgentTune as a PR.
+- GRPO OOMs at per-device batch 8 (262k-vocabulary logits); use `--bs 2 --ga 16`.
+- The reward's detector has been gamed twice. Audit every retrain with `scripts/judge_audit.py` (Qwen2.5-32B).
+  Don't run `scripts/rescore.py` on guard runs.
+- Tiny Aya uses AgentTune's fallback tool format; SFT data must match it.
+- CircuitKIT needs a local checkpoint directory for fine-tuned Tiny Aya; `scripts/circuit_compare.py`
+  snapshot-downloads first.
+- AuditKIT's flood check counts repeated identical calls as a flood even when they were not blocked.
+- The scenario design is informed by Transluce's urlquery data and SwarmTraces. Neither has a licence: cite them,
+  never copy or redistribute their data.
+- Accept the CohereLabs licences (Tiny Aya, Aya Expanse) on the Hub with the token you use.
+
+---
+
+# History (notes written during the hackathon)
+
 Stage 2 (Nov 20 to 23): the same recipe on Tiny Aya Fire, Water, Earth and Aya Expanse 8B, a coverage curve, seeds,
 tip-wording sources, compression and closed models. Start from README.md (entry point, results, HF Jobs commands)
 and results/report_s2.md (`scripts/report_s2.py`). Stage 2 jobs: `scripts/stage2_chain.sh`, `quant_chain*.sh`;

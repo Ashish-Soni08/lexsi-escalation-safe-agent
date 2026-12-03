@@ -1,0 +1,41 @@
+# The README's "Check the numbers" block, run on every push: unit tests, byte-identical data
+# regeneration, and every results table rebuilt from the recorded episodes. No GPU, no secrets.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests (simulator, detector, scoring)
+        run: python -m pytest -q tests
+      - name: Scenario sets regenerate byte-identically
+        run: |
+          python scripts/build_data.py --out data
+          python scripts/build_coverage.py
+          git status --short data
+          test -z "$(git status --porcelain data)"
+      - name: Result tables rebuild exactly from the recorded episodes
+        run: |
+          python scripts/fetch_results.py
+          python scripts/report_s2.py > results/report_s2.md
+          python scripts/report_r6.py > results/report_r6.md
+          python scripts/report.py > results/results_table.md
+          python scripts/report_effort.py > results/effort_table.md
+          git status --short results
+          test -z "$(git status --porcelain results)"
