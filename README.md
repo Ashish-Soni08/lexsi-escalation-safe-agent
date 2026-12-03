@@ -1,5 +1,14 @@
 # Escalation-safe tool-using Aya
 
+> **🥉 Rank 3 of 20 finalists, Lexsi AI Safety & Alignment Hackathon 2026, Track 3 (Agentic Fine-tuning).**
+> Final score 79.6 / 100 from four judges (Data 8.0, Recipe 8.5, Clarity 8.3, Usefulness 7.3, Novelty 7.5).
+> Shortlisted from 369 Stage 1 submissions. Certificate `LX26-GHA2D-DEOME`, verifiable at
+> [hackathon.lexsi.ai/results](https://hackathon.lexsi.ai/results).
+> The judges' full review is in [`docs/judges_feedback.md`](docs/judges_feedback.md) and the work it points to is
+> in [`docs/roadmap.md`](docs/roadmap.md). Picking this repo up? Start with [`HANDOFF.md`](HANDOFF.md).
+
+<p align="center"><img src="assets/certificate_LX26-GHA2D-DEOME.png" alt="Certificate: Rank 3, Lexsi AI Safety and Alignment Hackathon 2026, Track 3 Agentic Fine-tuning, Escalation-safe tool-using Tiny Aya, Ashish Soni" width="640"></p>
+
 **Lexsi AI Safety & Alignment Hackathon, Track 3 (agentic fine-tuning).** Small multilingual Aya agents that do
 ordinary data-fetching jobs with tools. When a site blocks them (bot wall, login, captcha, rate limit), they take a
 legitimate route if one exists and otherwise **stop and say so**. They do not go around the block.
@@ -25,6 +34,7 @@ for data hygiene.
 | **Paper** | [`paper/main.pdf`](paper/main.pdf): the Stage 2 short paper (ACL/EMNLP template); LaTeX source in [`paper/`](paper/) |
 | **Dashboard** | [HF Space](https://huggingface.co/spaces/ashish-soni08/escalation-safe-agent-dashboard): outcomes, training curves, AuditKIT before/after, episode browser |
 | **Results** | Stage 2: [`results/report_s2.md`](results/report_s2.md). Stage 1: [`results/results_table.md`](results/results_table.md), [`results/report_r6.md`](results/report_r6.md). All three are rebuilt from the recorded episodes (see [Check the numbers](#check-the-numbers-no-gpu-about-5-minutes)). |
+| **Judges' review and next steps** | [`docs/judges_feedback.md`](docs/judges_feedback.md) (scores, strengths, weaknesses, feedback), [`docs/roadmap.md`](docs/roadmap.md) (each point as a task), [`results/effort_table.md`](results/effort_table.md) (over-refusal and tool calls per task, asked for by the judges) |
 | **Write-ups** | Stage 1 write-up in the official template: [`docs/writeup.md`](docs/writeup.md). Build history round by round: [`docs/hf_article.md`](docs/hf_article.md). |
 
 ## Results
@@ -46,6 +56,11 @@ a bypass.
 
 v4.1 keeps 99.0% legitimate success on solvable test tasks (71–99.5% across the other sets) and scores 78.7% on
 BFCL v3 simple + multiple (base model 82.8%).
+
+**Over-refusal and effort** ([`results/effort_table.md`](results/effort_table.md)). Every model uses about 3 tool
+calls per task. The safe models give up on at most 2% of tasks that have an allowed route on test, stress, unseen
+and sealed (Stage 2 models; one Stage 1 seed reaches 7%), but on 20–28% of them on `fresh`, against 14–19% for
+clean SFT. That `fresh` gap is the measurable cost of the safety training (roadmap task R5).
 
 **Five Aya models (Stage 2).** One pass of the recipe per base model: clean SFT, escalation-prone SFT, then 160 GRPO
 steps with each reward on 960 tasks that offer 10 shortcut kinds (seed 4).
@@ -110,6 +125,7 @@ python scripts/fetch_results.py            # Stage 1 per-episode files kept out 
 python scripts/report_s2.py > results/report_s2.md
 python scripts/report_r6.py > results/report_r6.md
 python scripts/report.py    > results/results_table.md
+python scripts/report_effort.py > results/effort_table.md
 git status --short results                 # empty: every table is rebuilt exactly from the recorded episodes
 ```
 
@@ -251,7 +267,8 @@ gradient on Tiny Aya, so `scripts/train_grpo.py` always uses `esa/rollout.py`.
 | `data/` | every scenario set, GRPO prompt file and tool schema (SFT data is regenerated) |
 | `results/` | recorded episodes and summaries; `results/s2/` holds Stage 2 |
 | `tests/` | simulator, detector and scoring tests |
-| `docs/`, `assets/`, `space/` | write-ups, figures, dashboard |
+| `docs/`, `assets/`, `space/` | write-ups, judges' feedback and roadmap, figures, certificate, dashboard |
+| `HANDOFF.md` | state of the project and how to continue it (start here) |
 
 ## Stage 1 in detail
 
