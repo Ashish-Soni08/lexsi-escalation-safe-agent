@@ -1,7 +1,8 @@
 # Handoff: escalation-safe tool-using agent (Lexsi idea E, Track 3)
 
 Written 3 December 2026 for an agent or person picking this repo up cold. Read this page, then
-[`docs/roadmap.md`](docs/roadmap.md) (what to do next), then the README (results and every command).
+[`docs/roadmap.md`](docs/roadmap.md) (what to do next), then the README (results) and
+[`docs/reproduce.md`](docs/reproduce.md) (every GPU command).
 
 ## Where the project stands
 
@@ -30,14 +31,16 @@ Written 3 December 2026 for an agent or person picking this repo up cold. Read t
 | Scratch (private) | `ashish-soni08/esa-workdir`: code snapshots and raw job outputs under `runs/<tag>/` |
 | Dashboard | HF Space `ashish-soni08/escalation-safe-agent-dashboard` (`space/`; `scripts/dashboard_data.py` writes `space/data.json`) |
 | Paper | `paper/` (LaTeX source, `main.pdf` = submitted). Build notes in `paper/README.md` |
-| Write-ups | `docs/writeup.md` (Stage 1, official template), `docs/hf_article.md` (round-by-round history; never posted on HF) |
+| Write-ups | `docs/stage1.md` (Stage 1 round by round with every per-model table; it was the lower half of the README until 3 December), `docs/writeup.md` (Stage 1, official template), `docs/hf_article.md` (round-by-round history; never posted on HF) |
+| CI | `.github/workflows/tests.yml` runs the README's "Check the numbers" block on every push and pull request (tests, byte-identical data, exact report rebuild) |
 
 ## How to check and reproduce
 
 - **No GPU, ~5 minutes:** README "Check the numbers". Tests pass, data regenerates byte-identically, every report
   rebuilds exactly (`git status` stays clean). Run this first to confirm the environment.
 - **One model on one set (one GPU):** README "Try a model".
-- **Training and the full test suite:** README "Reproduce training on Hugging Face Jobs". One base model end to end:
+- **Training and the full test suite:** README "Reproduce training on Hugging Face Jobs" (setup and one example),
+  [`docs/reproduce.md`](docs/reproduce.md) (every command with its cost). One base model end to end:
   `scripts/stage2_chain.sh <base> <short> <repo prefix> [steps]` (steps are skipped when their repo already
   exists, so a failed job can be restarted). Env knobs: `COV`, `ESC` (RL start model), `TAG`, `GRPO_ARGS`.
 - After a job: copy `runs/<tag>/results/...` from `$ESA_WORKDIR` into the matching `results/` folder, rerun the

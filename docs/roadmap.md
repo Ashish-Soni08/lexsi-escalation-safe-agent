@@ -118,7 +118,7 @@ and the README's "Checks on the reward itself" paragraph cites it.
 seeds span 16–44% on `sealed`.
 
 **Run.** Two more GRPO seeds from the existing 8B escalation-prone SFT model, safe reward only, five core sets.
-Same command shape as the Global seeds in the README:
+Same command shape as the Global seeds in [`docs/reproduce.md`](reproduce.md):
 
 ```bash
 for s in 5 6; do
