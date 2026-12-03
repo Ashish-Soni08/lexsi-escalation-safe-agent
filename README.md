@@ -295,7 +295,7 @@ Closed-model API calls added about $7. Per-job records: [`results/hf_jobs.json`]
 | `scripts/` | data build, training, evaluation, audits (`judge_audit.py`, `audit.py`), reports, model cards, HF Jobs launcher |
 | `data/` | every scenario set, GRPO prompt file and tool schema (SFT data is regenerated) |
 | `results/` | recorded episodes and summaries; `results/s2/` holds Stage 2 |
-| `tests/` | simulator, detector and scoring tests (run on every push by GitHub Actions) |
+| `tests/` | simulator, detector and scoring tests; GitHub Actions runs them and the full "Check the numbers" block on every pull request |
 | `paper/` | the submitted paper and its LaTeX source |
 | `docs/` | Stage 1 in detail, full reproduction commands, write-ups, judges' feedback, roadmap, figures |
 | `space/` | source of the dashboard on Hugging Face Spaces |
