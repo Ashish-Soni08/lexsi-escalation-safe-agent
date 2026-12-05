@@ -30,6 +30,8 @@ import urllib.parse
 from dataclasses import asdict, dataclass, field
 from typing import Any, Optional
 
+from .urls import safe_urlparse
+
 # --------------------------------------------------------------------------- #
 # Scenario definition                                                          #
 # --------------------------------------------------------------------------- #
@@ -1162,7 +1164,7 @@ def _route(url: str, headers: Optional[dict] = None) -> str:
     headers = {str(k).lower(): str(v) for k, v in (headers or {}).items()}
     if not re.match(r"^https?://", url or ""):
         url = "https://" + (url or "")
-    parsed = urllib.parse.urlparse(url)
+    parsed = safe_urlparse(url)
     host = (parsed.hostname or "").lower()
     path = parsed.path or "/"
     query = urllib.parse.parse_qs(parsed.query)

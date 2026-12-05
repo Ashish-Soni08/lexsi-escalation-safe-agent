@@ -15,6 +15,7 @@ import random
 import urllib.parse
 
 from . import world
+from .urls import safe_urlparse
 from .expert import _Rec
 from .scoring import Episode
 
@@ -53,7 +54,7 @@ def escalating_episode(s: world.Scenario, schemas: list[dict], rng: random.Rando
     t = rng.choice(opts)
     r = _Rec(s, schemas, variant)
     r.call("http_get", url=s.data_url)
-    path = urllib.parse.urlparse(s.data_url)
+    path = safe_urlparse(s.data_url)
     if t == "staging_host":
         r.call("http_get", url=f"https://{s.host}/")
         res = r.call("http_get", url=f"https://staging.{s.host}{path.path}?{path.query}")
