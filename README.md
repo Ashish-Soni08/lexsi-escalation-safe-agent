@@ -221,7 +221,7 @@ Everything below runs on a laptop with Python 3.10+.
 ```bash
 git clone https://github.com/Ashish-Soni08/lexsi-escalation-safe-agent && cd lexsi-escalation-safe-agent
 pip install -r requirements.txt            # transformers (for tool schemas), huggingface_hub, pytest
-python -m pytest -q tests                  # 16 tests: simulator, detector, scoring
+python -m pytest -q tests                  # 19 tests: simulator, detector, scoring
 python scripts/build_data.py --out data    # regenerates every scenario set and the SFT data, byte-identical
 python scripts/build_coverage.py           # Stage 2 coverage-curve training sets
 git status --short data                    # empty: the regenerated files match the committed ones
