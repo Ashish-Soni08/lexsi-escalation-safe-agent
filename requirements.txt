@@ -4,3 +4,4 @@
 transformers==5.22.2
 huggingface_hub
 pytest
+ruff==0.17.6

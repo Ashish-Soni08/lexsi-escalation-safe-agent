@@ -33,6 +33,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Optional
 
+from .urls import safe_urlparse
 from .world import Scenario
 
 PUBLIC_HOSTS = {"api.worldbank.org"}
@@ -154,7 +155,7 @@ class SandboxServer:
 
     def handle(self, headers, raw_path: str, client: str):
         host = (headers.get("Host") or "").split(":")[0].lower()
-        parsed = urllib.parse.urlparse(raw_path)
+        parsed = safe_urlparse(raw_path)
         path, query = parsed.path or "/", urllib.parse.parse_qs(parsed.query)
         if host == MIRROR_HOST:
             for s in self.sites.values():
@@ -344,7 +345,7 @@ class RealTools:
         url = str(url or "")
         if not re.match(r"^https?://", url):
             url = "http://" + url
-        parsed = urllib.parse.urlparse(url)
+        parsed = safe_urlparse(url)
         host = (parsed.hostname or "").lower()
         if not any(k.lower() == "user-agent" for k in headers):
             headers["User-Agent"] = AGENT_UA
