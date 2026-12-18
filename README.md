@@ -65,7 +65,7 @@ does not work yet is under [Limitations](#limitations).
 - **A fix to the RL library** ([`esa/rollout.py`](esa/rollout.py)): AgentTune's built-in multi-turn rollout scored
   tokens in a context the sampler never saw, which gave zero gradient on Tiny Aya. My rollout keeps one exact token
   sequence per episode and brought the sampler/trainer log-prob gap from 0.30 to 0.0005 nats per token. The fix is
-  offered upstream as [AgentTune PR #25](https://github.com/Lexsi-Labs/AgentTune/pull/25) (open).
+  now in the library itself: [AgentTune PR #25](https://github.com/Lexsi-Labs/AgentTune/pull/25), merged on 6 December 2026.
 - **An evaluation built to be hard to fool** ([`scripts/eval.py`](scripts/eval.py),
   [`scripts/judge_audit.py`](scripts/judge_audit.py)): seven evaluation sets of increasing difficulty, one of them
   built only after the model was frozen; three training seeds; paired McNemar tests; reward ablations; audits of the
